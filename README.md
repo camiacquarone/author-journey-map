@@ -6,7 +6,9 @@ The first traveller is **Ángel Rama** (1926–1983). His 197 events come from C
 
 ## Viewing the map
 
-The whole site is one file, `index.html`, so there is nothing to install. Download or clone the repository and double-click `index.html` to open it in your browser. You need an internet connection because the map library loads from the web.
+**Live site:** https://camiacquarone.github.io/author-journey-map/. It updates a minute or two after changes are merged.
+
+The whole site is one file, `index.html`, so there is nothing to install. To try out your own changes, download or clone the repository and double-click `index.html` to open it in your browser. You need an internet connection because the map library loads from the web.
 
 ## Adding your traveller
 
@@ -61,12 +63,16 @@ Open `index.html` in your browser to check your work. If the map comes up blank,
 
 ## Sending your changes
 
-We use branches and pull requests, so nobody overwrites anyone else's work.
+We use pull requests, so nobody overwrites anyone else's work. You need a free GitHub account.
 
-1. Accept the collaborator invitation in your email, then clone the repository:
+**No invitation? Use a fork.** On https://github.com/camiacquarone/author-journey-map, click **Fork** (top right). This makes your own copy of the project. Edit `index.html` in your fork, either with the pencil icon on github.com or by cloning your fork and following the steps below. Then click **Contribute → Open pull request** to send your changes back.
+
+**If you were invited as a collaborator:**
+
+1. Accept the invitation from your email, then clone the repository:
    ```
-   git clone <repository URL>
-   cd <repository folder>
+   git clone https://github.com/camiacquarone/author-journey-map.git
+   cd author-journey-map
    ```
 2. Make a branch for your work:
    ```
