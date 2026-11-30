@@ -380,7 +380,16 @@ const PLACES = {
   mil:    { name: "Milán, Italia", coords: [9.1900, 45.4642] },
   vie:    { name: "Viena, Austria", coords: [16.3738, 48.2082] },
   mad:    { name: "Madrid, España", coords: [-3.7038, 40.4168] },
-  mej:    { name: "Mejorada del Campo, España", coords: [-3.4858, 40.3953] }
+  mej:    { name: "Mejorada del Campo, España", coords: [-3.4858, 40.3953] },
+  mlg:   { name: "Málaga, España", coords: [-4.4214, 36.7213] },
+  gdrm:  { name: "Sierra de Guadarrama, España", coords: [-4.089, 40.672] },
+  tls:   { name: "Toulouse, Francia", coords: [1.4442, 43.6045] },
+  redd:  { name: "Redding, Connecticut, Estados Unidos", coords: [-73.3929, 41.3048] },
+  lis:   { name: "Lisboa, Portugal", coords: [-9.1393, 38.7223] },
+  prg:   { name: "Praga, Chequia", coords: [14.4378, 50.0755] },
+  jaen:  { name: "Jaén, España", coords: [-3.7849, 37.7796] },
+  ss:    { name: "San Sebastián, España", coords: [-1.9812, 43.3183] },
+  wh:    { name: "Woods Hole, Massachusetts, Estados Unidos", coords: [-70.6855, 41.5264] }
 };
 
 // Source: Blixen y Barros-Lémez, Cronología y bibliografía de Ángel Rama (1986).
@@ -589,11 +598,85 @@ const RAMA_EVENTS = [
   [1983, "1983-11-27", "", "Muerte en accidente aéreo", "Camino a Bogotá con Marta Traba para el Primer Encuentro de la Cultura Hispanoamericana, muere al estrellarse el avión en Mejorada del Campo, cerca de Madrid-Barajas.", "Mejorada del Campo (cerca de Madrid-Barajas)", "mej", "mue", "avión", "paris", "mej"]
 ];
 
+// Source: Victoria Kent research dataset, cleaned (merged and de-duplicated; see victoria_kent_dataset_cleaned.xlsx). All rows still need verification.
+// Events with no precise location have place "" and appear in the timeline but not as a map point.
+// Same row format as RAMA_EVENTS.
+const KENT_EVENTS = [
+  [1892, "1892-03-06", "", "Birth in Málaga", "Victoria Kent is born in Málaga, on calle Lagunillas. She long claimed 1897, but a 1997 homage in Málaga established 1892 (Yale finding aid); some sources still give other years.", "Málaga, Spain", "mlg", "nac", "", "", ""],
+  [1906, "1906", "1911", "Teacher training at the Escuela Normal de Maestras", "Kent studies teacher training at the Escuela Normal de Maestras in Málaga. One source gives 1906 as the start; another says she completed it in 1911.", "Escuela Normal de Maestras, Málaga", "mlg", "", "", "", ""],
+  [1917, "1917", "", "Move from Málaga to Madrid", "Kent moves to Madrid to continue her education.", "Málaga → Madrid", "mad", "", "", "mlg", "mad"],
+  [1917, "1917", "", "Residencia de Señoritas", "Kent lives at the Residencia de Señoritas in Madrid, directed by María de Maeztu, who influences her.", "Residencia de Señoritas, Madrid", "mad", "res", "", "", ""],
+  [1918, "1918", "1924", "Teaching at the Instituto-Escuela", "Kent teaches at the Instituto-Escuela, which helps finance her studies.", "Instituto-Escuela, Madrid", "mad", "", "", "", ""],
+  [1920, "1920", "1924", "Law studies at the Universidad Central", "Kent studies law at the Universidad Central de Madrid (enrolled 1920, per the BNE chronology), under Luis Jiménez de Asúa.", "Universidad Central de Madrid", "mad", "", "", "", ""],
+  [1920, "1920s", "", "Women's association and Ateneo de Madrid", "Kent is affiliated with the Asociación Nacional de Mujeres Españolas and is a member of the Ateneo de Madrid. Membership dates are not verified.", "Madrid", "mad", "", "", "", ""],
+  [1921, "1921-04", "", "International Students Congress in Prague", "In April 1921 Kent represents Spain at the International Students Congress in Prague, at the request of the government, the Unión Nacional de Estudiantes and the Juventud Universitaria Feminista. On 17 April she gives the lecture 'Congreso de Praga' at the Ateneo de Madrid.", "Prague", "prg", "vis", "", "", ""],
+  [1924, "1924-06", "", "Law degree and doctorate", "Kent graduates in law in June 1924 and earns her doctorate the same year, with a thesis on prison reform.", "Universidad Central de Madrid", "mad", "", "", "", ""],
+  [1925, "1925-01", "1930", "Madrid Bar admission and law practice", "Kent is admitted to the Colegio de Abogados de Madrid in January 1925, reportedly its first woman member, and sets up her own practice, focused partly on labor law and defending workers.", "Madrid", "mad", "", "", "", ""],
+  [1926, "1926", "1930", "Lyceum Club Femenino", "Kent is a founding member of the Lyceum Club Femenino (1926) and later its vice president (to 1930). Dates of office need confirmation.", "Lyceum Club Femenino, Madrid", "mad", "", "", "", ""],
+  [1930, "1930", "", "Defense of Álvaro de Albornoz", "Kent defends her former teacher Álvaro de Albornoz before a court-martial (Consejo de Guerra) linked to the republican uprising of 1930, on a charge of conspiracy against the State. Her defense is credited with winning his freedom (Ministry of Culture biography). The Yale finding aid says she also defended Fernando de los Ríos, Niceto Alcalá-Zamora and Francisco Largo Caballero, and dates the defenses to 1931.", "Consejo de Guerra", "mad", "", "", "", ""],
+  [1931, "1931-04-19", "1932-06-08", "Director General of Prisons", "The provisional government proposes Kent as Director General of Prisons on 18 April 1931, on the initiative of Justice Minister Fernando de los Ríos; she takes office on 19 April (Gaceta de Madrid). Her reforms stress rehabilitation and improve food and hygiene in prisons. Her resignation is published on 8 June 1932.", "Dirección General de Prisiones, Madrid", "mad", "", "", "", ""],
+  [1931, "1931-04-23", "", "Press given free entry to prisons", "An order of 23 April 1931 lets the press enter prisons freely, the first measure in favor of prisoners under Kent.", "", "", "", "", "", ""],
+  [1931, "1931-05-14", "", "Order removing chains and bars", "An order of 14 May 1931 removes iron bars and chains from prisons (Gaceta de Madrid, no. 134). The metal is later melted into a bust of Concepción Arenal, set up on the Paseo de Rosales in Madrid.", "", "", "", "", "", ""],
+  [1931, "1931-06-28", "1933-10-09", "Deputy in the Constituent Cortes", "Kent is elected deputy for Madrid on 28 June 1931, for the Partido Radical Socialista (later Izquierda Republicana). The Constituent Cortes sit from 14 July 1931 to 9 October 1933.", "Cortes Constituyentes, Madrid", "mad", "", "", "", ""],
+  [1931, "1931-09-11", "1931-09-23", "Closure of partido judicial prisons", "By orders of 11 and 23 September 1931, Kent's administration closes the small prisons of the partidos judiciales, on grounds of humanity. One study counts 322 closures.", "", "", "", "", "", ""],
+  [1931, "1931-10-01", "", "Debate on women's suffrage", "On 1 October 1931 the Constituent Cortes debate women's suffrage. Kent opposes granting it immediately; Clara Campoamor argues in favor.", "Cortes Constituyentes, Madrid", "mad", "", "", "", ""],
+  [1931, "1931-12", "", "Visit to a women's prison in Paris", "In December 1931 Kent, Luis Jiménez de Asúa and Mariano Ruiz Funes visit a women's prison in Paris (ABC, 30 December 1931).", "Women's prison, Paris", "paris", "vis", "", "", ""],
+  [1931, "1931-12-20", "", "Advance of conditional release", "On 20 December 1931 an advance of conditional release is approved for prisoners due for release in early 1932.", "", "", "", "", "", ""],
+  [1931, "1931-12-24", "", "Foundation stone of the women's prison of Ventas", "On Christmas Eve 1931 the first stone of the new women's 'Prisión Modelo' is laid at Ventas, Madrid, with Kent, Justice Minister Álvaro de Albornoz and others present. It becomes the Cárcel de Ventas. Kent's stated priority: to fix the women's prisons first.", "Ventas, Madrid", "mad", "", "", "", ""],
+  [1931, "1931", "1932", "Women civilian staff replace nuns in women's prisons", "The Sección Femenina Auxiliar del Cuerpo de Prisiones is created to train civilian women staff to replace the religious sisters who ran women's prisons.", "", "", "", "", "", ""],
+  [1932, "1932-01-26", "", "Prison escape in San Sebastián", "On 26 January 1932 ABC reports that eight prisoners escaped from the prison in San Sebastián, one of the escapes that fed the criticism of Kent.", "Prison, San Sebastián", "ss", "", "", "", ""],
+  [1932, "1932-03-29", "", "Decree creating the Instituto de Estudios Penales", "A decree of 29 March 1932 creates the Instituto de Estudios Penales to train prison staff, succeeding Salillas's Escuela de Criminología, during Kent's directorship.", "Madrid", "mad", "", "", "", ""],
+  [1932, "1932-05", "", "Authorised to visit prisons abroad", "In May 1932 Kent is authorised to visit prison facilities in France, Belgium and Switzerland (La Vanguardia, 5 May 1932).", "", "", "", "", "", ""],
+  [1932, "1932-05", "1932-06", "Proposal on prison staff rejected", "In May or June 1932 Kent proposes to Justice Minister Álvaro de Albornoz that irregular prison staff be replaced by well-behaved inmates. The Council of Ministers rejects the idea, shortly before her resignation.", "", "", "", "", "", ""],
+  [1933, "1933", "", "Loses her seat", "Kent loses her parliamentary seat in 1933, after opposing immediate women's suffrage.", "", "", "", "", "", ""],
+  [1936, "1936-02-16", "", "Elected deputy for Jaén", "Kent is elected to parliament for Jaén in the election of 16 February 1936.", "Jaén", "jaen", "", "", "", ""],
+  [1936, "1936", "", "Aid to Republican forces at the Guadarrama front", "Biographical accounts say Kent helps the Republican side, including obtaining clothing and food for forces at the Guadarrama front. Independent corroboration is still needed.", "Guadarrama front", "gdrm", "", "", "", ""],
+  [1936, "1936", "1937", "Child-welfare work during the war", "Kent helps organize support for children of militiamen and fallen combatants, and refuges and nurseries for children affected by the war. The sources do not identify the sites.", "", "", "", "", "", ""],
+  [1936, "1936", "1937", "Departure for Paris", "Kent leaves Spain for Paris during the Civil War.", "Spain → Paris", "paris", "", "", "", "paris"],
+  [1936, "1936", "", "President of the Justice Commission", "After the February 1936 election Kent presides over the parliamentary Comisión de Justicia and defends the amnesty bill.", "Cortes, Madrid", "mad", "", "", "", ""],
+  [1937, "1937-06", "1939", "First secretary at the Spanish Embassy in Paris", "Kent serves as first secretary at the Spanish Embassy in Paris, arranging shelter for evacuated Spanish children and assisting refugees, including those in French camps.", "Spanish Embassy, Paris", "paris", "res", "", "", ""],
+  [1940, "1940", "1941", "Refuge at the Mexican Embassy", "After the German occupation of Paris (14 June 1940), Kent takes refuge at the Mexican Embassy for about a year.", "Mexican Embassy, Paris", "paris", "", "", "", ""],
+  [1940, "1940", "1944", "Writing Cuatro años en París", "Kent writes an account of her years in occupied France, published later as Cuatro años en París.", "Paris", "paris", "", "", "", ""],
+  [1941, "1941", "1944", "In hiding near the Bois de Boulogne", "Kent lives in an apartment near the Bois de Boulogne, provided through Adèle Blonay, under the false identity Madame Duval. She stays in France until the liberation.", "Near the Bois de Boulogne, Paris", "paris", "res", "", "", ""],
+  [1943, "1943-10", "", "Sentenced in absentia under Franco", "In October 1943 the Tribunal Especial para la Represión de la Masonería y el Comunismo sentences Kent in absentia to 30 years in prison, for rebellion, Freemasonry and communism, with absolute disqualification and expulsion.", "", "", "", "", "", ""],
+  [1944, "1944-08-25", "", "Liberation of Paris", "On 25 August 1944 Kent watches the Allied parade on the Champs-Élysées, the last entry in her diary of the occupation.", "Champs-Élysées, Paris", "paris", "", "", "", ""],
+  [1944, "1944", "1948", "Exile organizations", "Kent takes part in organizations of Spanish Republican exiles, including the Unión de Intelectuales Españoles (with Picasso, among others). One source says she created it in 1944.", "", "", "", "", "", ""],
+  [1944, "1944", "1948", "Unión de Mujeres Españolas en el exilio", "A biographical account says Kent presides over the Unión de Mujeres Españolas en el exilio in Toulouse.", "Toulouse", "tls", "", "", "", ""],
+  [1945, "1945", "", "Named to the Republican government in exile", "The Republican Cortes in exile, meeting in Mexico, names Kent to the government in exile.", "", "", "", "", "", ""],
+  [1947, "1947", "", "Quatre ans à Paris published", "Le Livre du Jour publishes the French edition of Kent's account of the occupation, Quatre ans à Paris.", "", "", "", "", "", ""],
+  [1948, "1948", "", "Move from France to Mexico", "Kent goes into exile in Mexico.", "France → Mexico City", "cdmx", "", "", "", "cdmx"],
+  [1948, "1948", "1949", "Prison personnel training school", "Kent creates and directs the Escuela de Capacitación para el Personal de Prisiones in Mexico. Sources differ on whether it was established in 1949.", "Mexico City", "cdmx", "", "", "", ""],
+  [1948, "1948", "1950", "Teaching and lectures in Mexico", "Kent teaches criminal law while living in Mexico and gives talks at the Universidad Nacional and/or the Academia Mexicana de Ciencias Penales.", "Mexico City", "cdmx", "res", "", "", ""],
+  [1949, "1949", "", "Founding member of the Ateneo Español de México", "Kent is a founding member of the Ateneo Español de México.", "Ateneo Español de México, Mexico City", "cdmx", "", "", "", ""],
+  [1950, "1950", "", "Move from Mexico to New York", "At the request of the United Nations, Kent moves to New York.", "Mexico City → New York", "nyc", "", "", "cdmx", "nyc"],
+  [1950, "1950", "1952", "United Nations social-defense program", "Kent works with the United Nations in a social-defense program and produces a report on the treatment of women offenders in prisons, with attention to South America. She leaves after about two years. Travel to individual countries is not assumed.", "United Nations, New York", "nyc", "", "", "", ""],
+  [1950, "1950", "", "Meets Louise Crane", "In New York Kent meets Louise Crane through the de los Ríos García Lorca family and is hired to teach her Spanish. They remain partners for 37 years.", "New York", "nyc", "", "", "", ""],
+  [1951, "1951", "1957", "Minister without portfolio in the Republican government in exile", "Kent serves as minister without portfolio in the Spanish Republican government in exile.", "", "", "", "", "", ""],
+  [1952, "1952", "1954-09", "Representative of the Republican government in the United States", "At the invitation of Félix Gordón Ordás, Kent officially represents the Spanish Republican government in exile in the United States. She resigns in September 1954 to devote herself to the magazine.", "New York", "nyc", "", "", "", ""],
+  [1953, "1953-01", "1953-09", "Ibérica begins as a bulletin", "Ibérica starts in January 1953 as a section of Frances R. Grant's magazine Hemisphérica. Kent writes it in Spanish and Louise Crane translates it into English; seven four-page issues appear until September 1953.", "New York", "nyc", "", "", "", ""],
+  [1953, "1953", "", "Spanish Refugee Aid", "Kent and Louise Crane take part in the Spanish Refugee Aid, founded in 1953 by Nancy McDonald. Supporters include Albert Camus and Hannah Arendt.", "New York", "nyc", "", "", "", ""],
+  [1954, "1954-12-15", "1974", "Ibérica por la libertad", "The first issue of Ibérica por la libertad appears on 15 December 1954, financed by the Crane family. Kent and Louise Crane run the magazine, which gives a voice to Spanish exiles and opposes Franco until 1974.", "New York", "nyc", "", "", "", ""],
+  [1956, "1956", "1964", "Ibérica Publishing Company", "Ibérica Publishing Company (Ediciones Ibérica New York) operates at 112 East 19th Street, publishing a few books in the magazine's political line, with authors such as Ramón J. Sender and Salvador de Madariaga.", "112 East 19th Street, New York", "nyc", "", "", "", ""],
+  [1961, "1961", "", "Consejo Ibérico", "Kent and Louise Crane found the Consejo Ibérico to raise US public awareness of Franco's policies. It protests the repression of the 1962 strikes.", "New York", "nyc", "", "", "", ""],
+  [1972, "1972", "", "Living with Louise Crane in Woods Hole", "After the death of Josephine Boardman Crane in 1972, Kent and Louise Crane live in Woods Hole, Massachusetts, at the Crane family home.", "Driftwood, Penzance Point, Woods Hole", "wh", "res", "", "", ""],
+  [1972, "1972", "", "Living with Louise Crane in Redding", "From 1972 Kent and Louise Crane also live at the Crane family home in Redding, Connecticut.", "Redding, Connecticut", "redd", "res", "", "", ""],
+  [1976, "1976-06", "", "Visit to Lisbon", "Kent visits Lisbon in June 1976 at the invitation of the Portuguese Socialist Party leader. In an interview she says she will not return to Spain until there is full freedom of opinion and association.", "Lisbon", "lis", "vis", "", "", ""],
+  [1976, "1976", "", "Una experiencia penitenciaria", "Kent publishes the article 'Una experiencia penitenciaria' in Tiempo de Historia, about her time at the head of the prisons.", "", "", "", "", "", ""],
+  [1977, "1977-10-11", "1977-11-15", "First visit to Spain since exile", "Kent arrives at Madrid-Barajas airport on 11 October 1977, after decades of exile, for a temporary visit that lasts until 15 November. She calls for a full amnesty and is interviewed on TVE's A fondo by Joaquín Soler Serrano.", "Aeropuerto de Madrid-Barajas", "mad", "vis", "avión", "nyc", "mad"],
+  [1977, "1977-11-15", "", "Return to New York", "Kent returns to New York at the end of her first visit to Spain.", "New York", "nyc", "", "", "mad", "nyc"],
+  [1977, "1977", "1985", "Contributions to El País", "Between 1977 and 1985 Kent publishes 14 articles and 2 letters to the editor in El País.", "", "", "", "", "", ""],
+  [1978, "1978-10-25", "1978-11", "Second visit to Spain", "Kent visits Spain again from 25 October to late November 1978. In November El País interviews her on the publication of Cuatro años de mi vida (Bruguera).", "Madrid", "mad", "vis", "", "", ""],
+  [1980, "1980-12-29", "1981-05-18", "Letters about Picasso", "Writing from New York, Kent sends letters about Picasso dated 29 December 1980 and 18 May 1981, including a text for the Ateneo de Málaga's Picasso homage, which she is too ill to attend. It is published in 1991 as Picasso, un destino sideral.", "New York", "nyc", "", "", "", ""],
+  [1986, "1986", "", "Gran Cruz de San Raimundo de Peñafort", "The Ministry of Justice awards Kent the Gran Cruz de la Orden de San Raimundo de Peñafort. Her poor health prevents her from collecting it.", "", "", "", "", "", ""],
+  [1987, "1987-09-26", "", "Death in New York", "Kent dies in New York on 26 September 1987, according to several biographical sources (others say 25 September).", "New York", "nyc", "mue", "", "", ""],
+  [1987, "1987", "", "Burial in Redding, Connecticut", "Kent is buried in a shared tomb with Louise Crane at Umpawaug Cemetery, 149 Umpawaug Road, Redding, Connecticut.", "Umpawaug Cemetery, Redding, Connecticut", "redd", "", "", "", ""]
+];
+
 // One entry per person. `color` picks one of the --route-* colours defined at the top of the stylesheet.
 // `events` uses the same row format as RAMA_EVENTS above.
 const JOURNEYS = [
   { id: "rama", person: "Ángel Rama", color: "var(--route-1)", events: RAMA_EVENTS },
-  { id: "person-2", person: "Second traveller", color: "var(--route-2)", events: [] },
+  { id: "kent", person: "Victoria Kent", color: "var(--route-2)", events: KENT_EVENTS },
   { id: "person-3", person: "Third traveller", color: "var(--route-3)", events: [] }
 ];
 
