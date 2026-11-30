@@ -412,7 +412,7 @@ const PLACES = {
   mp_tumba:       { name: "St. Charles / Resurrection Cemetery, East Farmingdale, Nueva York, Estados Unidos", coords: [-73.4077, 40.7348], image: "images/pizarro_tumba.jpg", credit: "Tumba de Miguel Pizarro y Gratiana Oniçiu, East Farmingdale (Nueva York). Photo: FamilySearch, Fotos y recuerdos (perfil G2TN-FJ5)", info: "Miguel Pizarro (1897-1956) y su esposa Gratiana Oniçiu (1912-2000) comparten tumba en East Farmingdale, Long Island." },
   mp_laspalmas:   { name: "Las Palmas de Gran Canaria, España", coords: [-15.4363, 28.1235] },
   mp_santander:   { name: "Santander, España", coords: [-3.8100, 43.4623] },
-  mp_londres:     { name: "Londres, Reino Unido", coords: [-0.1276, 51.5072] }
+  mp_londres:     { name: "Londres, Reino Unido", coords: [-0.1276, 51.5072] },
   mlg:   { name: "Málaga, España", coords: [-4.4214, 36.7213] },
   gdrm:  { name: "Sierra de Guadarrama, España", coords: [-4.089, 40.672] },
   tls:   { name: "Toulouse, Francia", coords: [1.4442, 43.6045] },
@@ -719,6 +719,7 @@ const PIZARRO_EVENTS = [
   [1952, "1952", "", "Hospitalización en Burlington", "Tras una crisis es hospitalizado en una clínica psiquiátrica; con el apoyo de Jorge Guillén escribe Versos y el Auto de los despatriados.", "Burlington, Vermont, Estados Unidos", "mp_burlington", "int"],
   [1956, "1956-01-10", "", "Muerte", "Muere en Nueva York tras una larga enfermedad, a los 58 años.", "Nueva York, Estados Unidos", "nyc", "mue"],
   [1956, "1956-01", "", "Sepultura en East Farmingdale", "Es enterrado en East Farmingdale (Babylon, condado de Suffolk, Nueva York). Su esposa Gratiana Oniçiu (1912-2000) reposa en la misma tumba; la lápida, con una cruz, dice \"PIZARRO / Miguel 1897-1956 / Gratiana Oniçiu 1912-2000\".", "St. Charles / Resurrection Cemetery, East Farmingdale, Nueva York, Estados Unidos", "mp_tumba", ""]
+  ];
 // Source: Victoria Kent research dataset, cleaned (merged and de-duplicated; see victoria_kent_dataset_cleaned.xlsx). All rows still need verification.
 // Events with no precise location have place "" and appear in the timeline but not as a map point.
 // Same row format as RAMA_EVENTS.
@@ -797,12 +798,9 @@ const KENT_EVENTS = [
 // `events` uses the same row format as RAMA_EVENTS above.
 const JOURNEYS = [
   { id: "rama", person: "Ángel Rama", color: "var(--route-1)", events: RAMA_EVENTS },
-  { id: "person-2", person: "Second traveller", color: "var(--route-2)", events: [] },
-  { id: "pizarro", person: "Miguel Pizarro", color: "var(--route-3)", events: PIZARRO_EVENTS }
   { id: "kent", person: "Victoria Kent", color: "var(--route-2)", events: KENT_EVENTS },
-  { id: "person-3", person: "Third traveller", color: "var(--route-3)", events: [] }
+  { id: "pizarro", person: "Miguel Pizarro", color: "var(--route-3)", events: PIZARRO_EVENTS }
 ];
-
 const STAY_LABELS = { nac: "nacimiento", res: "residencia", vis: "visita breve", pro: "estadía prolongada", tra: "tránsito", int: "internación", mue: "muerte" };
 const LEG_STYLE = { "avión": "plane", "barco": "ship" };
 
